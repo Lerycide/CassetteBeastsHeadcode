@@ -29,7 +29,7 @@
 </div>
 
 <p>In Cassette Beasts, the headcode is a 10-digit code that appears in the Ranger ID, only showing after beating the main story. This headcode gets used for the Same Old Story origin in Cassette Beasts 2002. It uses some information about your character and progression on certain story events. Alternatively, you can input your headcode and extract some information about the save file.</p>
-<p>I just looked directly at the game's source code, specifically at <code>Flagcode.gd</code>, to try and figure out how the headcode worked. I ported some of the code (cutting some corners, admittedly) to JavaScript to make it work on a website. If there are any bugs, chances are that's my fault and not of the devs. Please don't make any feature requests. This is meant to be a "quick" project that already took an entire weekend to make, because I code like a fossil and refuse to use any framework because they scare me/p>
+<p>I just looked directly at the game's source code, specifically at <code>Flagcode.gd</code>, to try and figure out how the headcode worked. I ported some of the code (cutting some corners, admittedly) to JavaScript to make it work on a website. If there are any bugs, chances are that's my fault and not of the devs. Please don't make any feature requests. This is meant to be a "quick" project that already took an entire weekend to make, because I code like a fossil and refuse to use any framework because they scare me</p>
 <hr>
 <h3>Headcode Generator</h3>
 <div class="headcode_output">
@@ -184,7 +184,6 @@
     </ul>
 </div>
 
-
 <hr>
 <h3>Headcode Decoder</h3>
 <p>This, as best as I can, replicates the behavior of the game's built-in debug command named <code>flagcode_get_content</code>. Inputting a headcode will output a formatted JSON file. The values shown correspond to the actual value stored by the save file and corresponds to the values in parentheses in the generator. In-game, the aforementioned debug command sorts the keys alphabetically and prints the result with less spaces.</p>
@@ -199,5 +198,4 @@
 </body>
 
 <script src="script.js"></script> 
-
 </html>
