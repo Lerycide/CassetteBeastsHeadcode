@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cassette Beasts Headcode</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="center">
+  <h1>Cassette Beasts Headcode (as of v1.8.3)</h1>
+<div class="socials">
+  <p>by Lerycide</p>
+  <a href="https://youtube.com/@Lerycide" target="_blank">
+    <img src="svg/youtube.svg" alt="YouTube Channel" target="_blank">
+  </a>
+  <a href="https://bsky.app/profile/lerycide.bsky.social" target="_blank">
+    <img src="svg/bluesky.svg" alt="Bluesky">
+  </a>
+  <a href="https://ko-fi.com/lerycide" target="_blank">
+    <img src="svg/kofi.svg" alt="Ko-fi Page">
+  </a>
+  <a href="https://github.com/Lerycide/CassetteBeastsHeadcode" target="_blank">
+    <img src="svg/github.svg" alt="GitHub Repository">
+  </a>
+</div>
+<div>
+  <p>(This is a fan project and is not affiliated with Cassette Beasts, Bytten Studio, or Raw Fury)</p>
+</div>
+</div>
+
+<p>In Cassette Beasts, the headcode is a 10-digit code that appears in the Ranger ID, only showing after beating the main story. This headcode gets used for the Same Old Story origin in Cassette Beasts 2002. It uses some information about your character and progression on certain story events. Alternatively, you can input your headcode and extract some information about the save file.</p>
+<p>I just looked directly at the game's source code, specifically at <code>Flagcode.gd</code>, to try and figure out how the headcode worked. I ported some of the code (cutting some corners, admittedly) to JavaScript to make it work on a website. If there are any bugs, chances are that's my fault and not of the devs. Please don't make any feature requests. This is meant to be a "quick" project that already took an entire weekend to make, because I code like a fossil and refuse to use any framework because they scare me/p>
+<hr>
+<h3>Headcode Generator</h3>
+<div class="headcode_output">
+  <output id="result" aria-placeholder="00-0000-0000" class style="font-size: larger">00-0000-0000</output>
+</div>
+<br>
+
+<div class="row" id="inputs">
+  <div class="column">
+    <div class="choices">
+      <label>Pronouns</label>
+      <select id="pronouns">
+        <option value="0">he/him (0)</option>
+        <option value="1">she/her (1)</option>
+        <option value="2">they/them (2)</option>
+      </select>
+      <label>Skin Colour</label>
+      <select id="skin_color">
+        <!-- First skin color has color value 19 but is shifted to 0 -->
+        <option value="0" style="background:#ffc7ad;">01 (0)</option>
+        <option value="1" style="background:#edaa92;">02 (1)</option>
+        <option value="2" style="background:#d78f75;">03 (2)</option>
+        <option value="3" style="background:#ab5d54;">04 (3)</option>
+        <option value="4" style="background:#ecad82;">05 (4)</option>
+      </select>
+      <label>Hair Colour</label>
+      <select id="hair_color">
+        <option value="0" style="background:#e9423f;">01 (0)</option>
+        <option value="1" style="background:#f28245;">02 (1)</option>
+        <option value="2" style="background:#f1c255;">03 (2)</option>
+        <option value="3" style="background:#b9de4a;">04 (3)</option>
+        <option value="4" style="background:#56bf4a;">05 (4)</option>
+        <option value="5" style="background:#38a876;">06 (5)</option>
+        <option value="6" style="background:#41b1e1;">07 (6)</option>
+        <option value="7" style="background:#607aeb;">08 (7)</option>
+        <option value="8" style="background:#b654f2;">09 (8)</option>
+        <option value="9" style="background:#f382c5;">10 (9)</option>
+        <option value="10" style="background:#f57591;">11 (10)</option>
+        <option value="11" style="background:#c83c53;">12 (11)</option>
+        <option value="12" style="background:#57628e;">13 (12)</option>
+        <option value="13" style="background:#9792b9;">14 (13)</option>
+        <option value="14" style="background:#cee1ee;">15 (14)</option>
+        <option value="15" style="background:#d0ccae;">16 (15)</option>
+        <option value="16" style="background:#935353;">17 (16)</option>
+        <option value="17" style="background:#b96a46;">18 (17)</option>
+      </select>
+      <label>Favourite Colour</label>
+      <select id="favorite_color">
+        <option value="0" style="background:#e9423f;">01 (0)</option>
+        <option value="1" style="background:#f28245;">02 (1)</option>
+        <option value="2" style="background:#f1c255;">03 (2)</option>
+        <option value="3" style="background:#b9de4a;">04 (3)</option>
+        <option value="4" style="background:#56bf4a;">05 (4)</option>
+        <option value="5" style="background:#38a876;">06 (5)</option>
+        <option value="6" style="background:#41b1e1;">07 (6)</option>
+        <option value="7" style="background:#607aeb;">08 (7)</option>
+        <option value="8" style="background:#b654f2;">09 (8)</option>
+        <option value="9" style="background:#f382c5;">10 (9)</option>
+        <option value="10" style="background:#f57591;">11 (10)</option>
+        <option value="11" style="background:#c83c53;">12 (11)</option>
+        <option value="12" style="background:#57628e;">13 (12)</option>
+        <option value="13" style="background:#9792b9;">14 (13)</option>
+        <option value="14" style="background:#cee1ee;">15 (14)</option>
+        <option value="15" style="background:#d0ccae;">16 (15)</option>
+        <option value="16" style="background:#935353;">17 (16)</option>
+        <option value="17" style="background:#b96a46;">18 (17)</option>
+      </select>
+    </div>
+    <br>
+    <div class="choices">
+      <label>Kayleigh<sup><a href="#fn1" id="ref1">1</a></sup></label>
+      <select id="kayleigh">
+        <option value="0">Story quest unresolved (0)</option>
+        <option value="1">Story quest complete (1)</option>
+        <option value="3">Romantic (3)</option>
+      </select>
+      <label>Meredith</label>
+      <select id="meredith">
+        <option value="0">Story quest unresolved (0)</option>
+        <option value="1">Story quest complete (1)</option>
+        <option value="3">Romantic (3)</option>
+      </select>
+      <label>Eugene</label>
+      <select id="eugene">
+        <option value="0">Story quest unresolved (0)</option>
+        <option value="1">Story quest complete (1)</option>
+        <option value="3">Romantic (3)</option>
+      </select>
+      <label>Felix</label>
+      <select id="felix">
+        <option value="0">Story quest unresolved (0)</option>
+        <option value="1">Story quest complete (1)</option>
+        <option value="3">Romantic (3)</option>
+      </select>
+      <label>Viola</label>
+      <select id="viola">
+        <option value="0">Story quest unresolved (0)</option>
+        <option value="1">Story quest complete (1)</option>
+        <option value="3">Romantic (3)</option>
+      </select>
+      <label>Barkley</label>
+      <select id="barkley">
+        <option value="0">Story quest unresolved (0)</option>
+        <option value="1">Story quest complete (1)</option>
+      </select>
+      <label>Sunny</label>
+      <select id="sunny">
+        <option value="0">Story quest unresolved (0)</option>
+        <option value="1">Story quest complete (1)</option>
+        <option value="3">Romantic (3)</option>
+      </select>
+    </div>
+  </div>
+  <div class="column">
+    <div class="choices2">
+      <label>Became Ranger Captain</label>
+      <input type="checkbox" id="ianthe" value="1">
+
+      <!-- Would be better to radio this but doing so makes it look so out of place -->
+      <label>Starter Bansheep<sup><a href="#fn2" id="ref2">2</a></sup></label>
+      <input type="checkbox" id="starter_bansheep" value="1">
+      <label>Starter Candevil<sup><a href="#fn2" id="ref3">2</a></sup></label>
+      <input type="checkbox" id="starter_candevil" value="1">
+
+      <label>Met Frankie<sup><a href="#fn3" id="ref3">3</a></sup></label>
+      <input type="checkbox" id="frankie" value="1">
+      <label>Completed On The Hunt Part 1</label>
+      <input type="checkbox" id="hoylake" value="1">
+      <label>Met Dr. Kirby</label>
+      <input type="checkbox" id="kirby" value="1">
+      <label>Defeated Vin<sup><a href="#fn4" id="ref3">4</a></sup></label>
+      <input type="checkbox" id="vin" value="1">
+      <label>Defeated Lenna</label>
+      <input type="checkbox" id="lenna" value="1">
+      <label>Defeated Gwenivar</label>
+      <input type="checkbox" id="gwenivar" value="1">
+      <label>Defeated Helia</label>
+      <input type="checkbox" id="helia" value="1">
+      <label>Met The Mer-line</label>
+      <input type="checkbox" id="merline" value="1">
+      <label>Defeated Black Shuck</label>
+      <input type="checkbox" id="black_shuck" value="1">
+    </div>
+  </div>
+</div>
+<div class="footnotes">
+    <ol>
+        <li id="fn1">The story quest is <i>I Ran So Far Away</i> <a href="#ref1"></a></li>
+        <li id="fn2">Based on the aesthetic chosen at the start of the game; while it's impossible to have both flags enabled, it's possible to have neither when playing with monster randomization enabled<a href="#ref2"></a></li>
+        <li id="fn3">Giving Frankie a tape is not required for this flag<a href="#ref2"></a></li>
+        <li id="fn4">Only requires completing the first Supply Thief quest<a href="#ref2"></a></li>
+    </ul>
+</div>
+
+
+<hr>
+<h3>Headcode Decoder</h3>
+<p>This, as best as I can, replicates the behavior of the game's built-in debug command named <code>flagcode_get_content</code>. Inputting a headcode will output a formatted JSON file. The values shown correspond to the actual value stored by the save file and corresponds to the values in parentheses in the generator. In-game, the aforementioned debug command sorts the keys alphabetically and prints the result with less spaces.</p>
+
+<input id="decode_input" maxlength="12" placeholder="00-0000-0000">
+<button id="decode_button">Decode</button>
+<br><br>
+<div>
+  <output id="decode_result" aria-placeholder="{}" class="decode_result">{}</output>
+</div>
+
+</body>
+
+<script src="script.js"></script> 
+
+</html>

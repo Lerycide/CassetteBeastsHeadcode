@@ -1,0 +1,96 @@
+body {
+  margin-left: 1em;
+  margin-right: 1em;
+}
+
+html * {
+   color: white;
+   font-family: "Arial", sans-serif;
+   background-color: #6c175a;
+}
+
+code {
+  font-family: "Lucida Console", monospace;
+  font-size: small;
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.center h1 {
+  margin-bottom: 0;
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: auto;
+  margin-bottom: 0;
+}
+
+.socials img {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+ol {
+  counter-reset: list;
+  padding-inline-start: 0px;
+}
+ol > li {
+  list-style: none;
+}
+ol > li:before {
+  content: "[" counter(list) "] ";
+  counter-increment: list;
+}
+
+.footnotes {
+  padding-top: 0em;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 1rem;
+}
+
+.column {
+  float: left;
+  width: 50%;
+  height: auto;
+}
+ 
+.headcode_output {
+    font-size: large;
+    justify-content: center;
+    align-items: center;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: max-content minmax(14em, auto);
+  gap: 0.25rem 1rem;
+  align-items: center;
+  max-width: 3rem;
+}
+
+.choices2 {
+  display: grid;
+  grid-template-columns: max-content minmax(4em, auto);
+  gap: 0.25rem 1rem;
+  align-items: center;
+  max-width: 3rem;
+}
+
+.decode_result {
+  font-family: "Lucida Console", monospace;
+  font-size: small;
+}
