@@ -77,17 +77,17 @@ ol > li:before {
 .choices {
   display: grid;
   grid-template-columns: max-content minmax(14em, auto);
-  gap: 0.25rem 1rem;
+  gap: 0.2em 1em;
   align-items: center;
-  max-width: 3rem;
+  max-width: 3em;
 }
 
 .choices2 {
   display: grid;
   grid-template-columns: max-content minmax(4em, auto);
-  gap: 0.25rem 1rem;
+  gap: 0.2em 1em;
   align-items: center;
-  max-width: 3rem;
+  max-width: 3em;
 }
 
 .decode_result {
